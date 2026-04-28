@@ -1,0 +1,24 @@
+spring:
+  security:
+    oauth2:
+      client:
+        registration:
+          github:
+            client-id: github_token
+            client-secret: github_secret
+  jpa:
+    database: POSTGRESQL
+    show-sql: true
+    hibernate:
+      ddl-auto: update
+  datasource:
+    platform: postgres
+    url: jdbc:postgresql://localhost:5432/CallTaxi
+    username: root
+    password: root
+    driverClassName: org.postgresql.Driver
+    app:
+      admin-email: "yourEmail00@gmail.com"
+      telegram:
+        bot-token: "yourBotToken"
+
