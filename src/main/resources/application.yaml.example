@@ -1,24 +1,42 @@
 spring:
+  kafka:
+    bootstrap-servers: localhost:9092
+    producer:
+      key-serializer: org.apache.kafka.common.serialization.StringSerializer
+      value-serializer: org.springframework.kafka.support.serializer.JsonSerializer
+    consumer:
+      group-id: notification-group
+      auto-offset-reset: earliest
+      key-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+      value-deserializer: org.springframework.kafka.support.serializer.JsonDeserializer
+      properties:
+        spring.json.trusted.packages: "org.example.*"
+
+  datasource:
+    url: jdbc:postgresql://localhost:5432/CallTaxi
+    username: root
+    password: root
+    driver-class-name: org.postgresql.Driver
+
+  jpa:
+    database: POSTGRESQL
+    show-sql: true
+    hibernate:
+      ddl-auto: validate
+
+  flyway:
+    enabled: true
+    baseline-on-migrate: true
+
   security:
     oauth2:
       client:
         registration:
           github:
-            client-id: github_token
-            client-secret: github_secret
-  jpa:
-    database: POSTGRESQL
-    show-sql: true
-    hibernate:
-      ddl-auto: update
-  datasource:
-    platform: postgres
-    url: jdbc:postgresql://localhost:5432/CallTaxi
-    username: root
-    password: root
-    driverClassName: org.postgresql.Driver
-    app:
-      admin-email: "yourEmail00@gmail.com"
-      telegram:
-        bot-token: "yourBotToken"
+            client-id: ${GITHUB_CLIENT_ID:}
+            client-secret: ${GITHUB_CLIENT_SECRET:}
 
+app:
+  admin-email: "yourEmail00@gmail.com"
+  telegram:
+    bot-token: "your_token_here"

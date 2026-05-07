@@ -1,0 +1,35 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: taxi-service
+  labels:
+    app: taxi-service
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: taxi-service
+  template:
+    metadata:
+      labels:
+        app: taxi-service
+    spec:
+      containers:
+        - name: taxi-service
+          image: taxi-service:1.0-SNAPSHOT
+          imagePullPolicy: IfNotPresent
+          ports:
+            - containerPort: 8080
+          env:
+            - name: SPRING_DATASOURCE_URL
+              value: jdbc:postgresql://192.168.49.1:5432/CallTaxi
+            - name: SPRING_DATASOURCE_USERNAME
+              value: root
+            - name: SPRING_DATASOURCE_PASSWORD
+              value: root
+            - name: SPRING_REDIS_HOST
+              value: 192.168.49.1
+            - name: SPRING_REDIS_PORT
+              value: "6379"
+            - name: SPRING_KAFKA_BOOTSTRAP_SERVERS
+              value: 192.168.49.1:9092

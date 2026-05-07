@@ -25,16 +25,22 @@ public class SecurityConfig {
     @Bean
     public SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
         http
-            .csrf(csrf -> csrf.disable())
+                .csrf(csrf -> csrf.disable())
                 .authorizeHttpRequests(auth -> auth
-                        .requestMatchers("/taxi/call").authenticated()
-                        .requestMatchers("/taxi/all", "/taxi/save", "/taxi/history").hasRole("ADMIN")
-                        .anyRequest().authenticated()
+                        .anyRequest().permitAll()
                 )
-                .oauth2Login(withDefaults())
-                .logout(logout -> logout
-                .logoutSuccessUrl("/")
-                .permitAll());
+                       // .requestMatchers("/taxi/call", "/taxi/save", "/taxi/all").permitAll()
+                        //.requestMatchers().authenticated()
+                      //  .requestMatchers("/taxi/history").hasRole("ADMIN")
+                     //   .anyRequest().authenticated()
+                        //)
+
+                //.oauth2Login(withDefaults())
+               // .logout(logout -> logout
+               // .logoutSuccessUrl("/")
+              //  .permitAll());
+                .formLogin(form -> form.disable())
+                .httpBasic(basic -> basic.disable());
 
         return http.build();
     }

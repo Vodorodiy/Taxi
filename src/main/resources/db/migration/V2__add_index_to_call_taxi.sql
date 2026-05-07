@@ -1,0 +1,1 @@
+CREATE INDEX idx_call_taxi_user_email ON call_taxi(user_email);

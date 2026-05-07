@@ -1,5 +1,6 @@
 package org.example.controllers;
 
+import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.example.dto.CallTaxiDto;
 import org.example.dto.CallTaxiResponse;
@@ -20,15 +21,15 @@ import java.util.List;
 public class CallTaxiController {
 
     private final CallTaxiService callTaxiService;
-    private final CallTaxiRepository callTaxiRepository;
 
     @PostMapping("/taxi/call")
-    public CallTaxiResponse callTaxi(@RequestBody CallTaxiDto callTaxiDto, @AuthenticationPrincipal OAuth2User principal ) {
+    public CallTaxiResponse callTaxi(@Valid @RequestBody CallTaxiDto callTaxiDto, @AuthenticationPrincipal OAuth2User principal ) {
         return callTaxiService.callTaxi(callTaxiDto, principal);
     }
+
     @GetMapping("/taxi/history")
-    public List<CallTaxi> getHistory() {
-        return callTaxiRepository.findAll();
+    public List<CallTaxiResponse> getHistory(@AuthenticationPrincipal OAuth2User principal) {
+        return callTaxiService.getUserHistory(principal);
     }
 }
 

@@ -1,11 +1,13 @@
 package org.example.models;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import jakarta.persistence.*;
 import lombok.*;
 import lombok.experimental.FieldDefaults;
 import org.example.enums.TaxiType;
 
 import java.math.BigDecimal;
+import java.util.List;
 
 @Entity
 @Builder
@@ -13,7 +15,10 @@ import java.math.BigDecimal;
 @AllArgsConstructor
 @NoArgsConstructor
 @FieldDefaults(level = AccessLevel.PRIVATE)
-public class Taxi {
+public class Taxi implements java.io.Serializable {
+
+    private static final long serialVersionUID = 1L;
+
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     Long taxiId;
@@ -27,4 +32,8 @@ public class Taxi {
 
     float taxiExperience;
 
+    @JsonIgnore
+    @OneToMany(mappedBy = "taxi", cascade = CascadeType.ALL, fetch = FetchType.LAZY)
+    @ToString.Exclude
+    List<CallTaxi> calls;
 }

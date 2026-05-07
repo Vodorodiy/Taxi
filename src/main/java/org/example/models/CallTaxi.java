@@ -1,9 +1,7 @@
 package org.example.models;
 
-import jakarta.persistence.Entity;
-import jakarta.persistence.GeneratedValue;
-import jakarta.persistence.GenerationType;
-import jakarta.persistence.Id;
+import com.fasterxml.jackson.annotation.JsonIgnore;
+import jakarta.persistence.*;
 import lombok.*;
 import lombok.experimental.FieldDefaults;
 
@@ -15,14 +13,17 @@ import java.math.BigDecimal;
 @AllArgsConstructor
 @NoArgsConstructor
 @FieldDefaults(level = AccessLevel.PRIVATE)
-public class CallTaxi {
+public class CallTaxi implements java.io.Serializable {
+
+    private static final long serialVersionUID = 1L;
+
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     Long id;
 
-    String taxiType;
-
-    String taxiName;
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "taxi_id", nullable = false)
+    Taxi taxi;
 
     BigDecimal price;
 
